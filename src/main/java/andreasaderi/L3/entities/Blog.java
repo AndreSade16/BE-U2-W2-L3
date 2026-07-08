@@ -2,6 +2,7 @@ package andreasaderi.L3.entities;
 
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -11,6 +12,7 @@ import java.util.UUID;
 @Setter
 @ToString
 @Entity
+@NoArgsConstructor
 @Table(name = "blogs")
 public class Blog {
     @Id
