@@ -2,12 +2,15 @@ package andreasaderi.L3.services;
 
 import andreasaderi.L3.entities.Author;
 import andreasaderi.L3.entities.Blog;
+import andreasaderi.L3.exceptions.NotFoundException;
 import andreasaderi.L3.payloads.BlogPayload;
 import andreasaderi.L3.repositories.BlogRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
+import java.util.UUID;
 
 @Service
 public class BlogService {
@@ -36,13 +39,11 @@ public class BlogService {
         return saved;
     }
 
-    public Blog findById(long id) {
-        Blog found = null;
-
-        return found;
+    public Blog findById(UUID id) {
+        return blogRepository.findById(id).orElseThrow(() -> new NotFoundException(id));
     }
 
-    public Blog findByIdAndUpdate(long id, BlogPayload body) {
+    public Blog findByIdAndUpdate(UUID id, BlogPayload body) {
         Blog found = findById(id);
         found.setCategory(body.getCategory());
         found.setTitle(body.getTitle());
@@ -51,9 +52,9 @@ public class BlogService {
         return found;
     }
 
-    public void deleteById(long id) {
+    public void deleteById(UUID id) {
         Blog found = findById(id);
-
+        blogRepository.deleteById(id);
     }
 
 }

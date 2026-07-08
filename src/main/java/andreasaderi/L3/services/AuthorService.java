@@ -51,7 +51,6 @@ public class AuthorService {
 
     public void deleteById(UUID id) {
         Author found = findById(id);
-
-
+        authorRepository.deleteById(id);
     }
 }
