@@ -1,7 +1,9 @@
-package andreasaderi.L3;
+package andreasaderi.L3.exceptions;
+
+import java.util.UUID;
 
 public class NotFoundException extends RuntimeException {
-    public NotFoundException(long id) {
+    public NotFoundException(UUID id) {
         super("Record with id " + id + " not found");
     }
 }

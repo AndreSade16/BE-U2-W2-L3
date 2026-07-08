@@ -15,6 +15,7 @@ import java.util.UUID;
 public class Blog {
     @Id
     @GeneratedValue
+    @Column(name = "blog_id")
     private UUID id;
     @Column(nullable = false)
     private String category;
@@ -26,12 +27,17 @@ public class Blog {
     private String content;
     @Column(nullable = false, name = "duration_mins")
     private int durationMins;
+    @ManyToOne
+    @JoinColumn(name = "author_id")
+    private Author author;
 
-    public Blog(String category, String title, String content, int durationMins) {
+
+    public Blog(String category, String title, String content, int durationMins, Author author) {
         this.category = category;
         this.title = title;
         this.coverUrl = "https://piscsum.photos/200/300";
         this.content = content;
         this.durationMins = durationMins;
+        this.author = author;
     }
 }

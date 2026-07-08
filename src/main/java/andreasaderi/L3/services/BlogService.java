@@ -1,37 +1,44 @@
 package andreasaderi.L3.services;
 
-import andreasaderi.L3.NotFoundException;
+import andreasaderi.L3.entities.Author;
 import andreasaderi.L3.entities.Blog;
 import andreasaderi.L3.payloads.BlogPayload;
+import andreasaderi.L3.repositories.BlogRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Service
 public class BlogService {
-    private List<Blog> blogsDB = new ArrayList<>();
+    private final AuthorService authorService;
+    private final BlogRepository blogRepository;
 
-    public List<Blog> findAll() {
-        return blogsDB;
+    public BlogService(AuthorService authorService, BlogRepository blogRepository) {
+        this.authorService = authorService;
+        this.blogRepository = blogRepository;
+    }
+
+    public Page<Blog> findAll(int page, int size) {
+        if (page < 0) page = 0;
+        if (size > 50) size = 20;
+        if (size < 0) size = 10;
+        Pageable pageable = PageRequest.of(page, size);
+
+        return blogRepository.findAll(pageable);
     }
 
     public Blog saveBlog(BlogPayload blogPayload) {
-        Blog newBlog = new Blog(blogPayload.getCategory(), blogPayload.getTitle(), blogPayload.getContent(), blogPayload.getDurationMins());
-        blogsDB.add(newBlog);
+        Author author = authorService.findById(blogPayload.getAuthorId());
+        Blog newBlog = new Blog(blogPayload.getCategory(), blogPayload.getTitle(), blogPayload.getContent(), blogPayload.getDurationMins(), author);
+        Blog saved = blogRepository.save(newBlog);
         System.out.println("Blog " + newBlog.getId() + " has been created.");
-        return newBlog;
+        return saved;
     }
 
     public Blog findById(long id) {
         Blog found = null;
 
-        for (Blog blog : blogsDB) {
-            if (blog.getId() == id) {
-                found = blog;
-            }
-        }
-        if (found == null) throw new NotFoundException(id);
         return found;
     }
 
@@ -47,9 +54,6 @@ public class BlogService {
     public void deleteById(long id) {
         Blog found = findById(id);
 
-        if (found != null) {
-            blogsDB.remove(found);
-        }
     }
 
 }

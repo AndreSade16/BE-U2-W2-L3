@@ -3,10 +3,9 @@ package andreasaderi.L3.controllers;
 import andreasaderi.L3.entities.Blog;
 import andreasaderi.L3.payloads.BlogPayload;
 import andreasaderi.L3.services.BlogService;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/blogs")
@@ -19,8 +18,8 @@ public class BlogController {
     }
 
     @GetMapping
-    public List<Blog> findAll() {
-        return blogService.findAll();
+    public Page<Blog> findAll(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
+        return blogService.findAll(page, size);
     }
 
     @PostMapping
