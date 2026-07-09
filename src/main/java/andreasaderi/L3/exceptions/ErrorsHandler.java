@@ -13,6 +13,12 @@ import java.time.LocalDateTime;
 @RestControllerAdvice
 public class ErrorsHandler {
 
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorsPayload handleFileNotAllowed(FileNotAllowedException ex) {
+        return new ErrorsPayload(ex.getMessage(), LocalDateTime.now());
+    }
+
     @ExceptionHandler(NotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ErrorsPayload handleNotFound(NotFoundException exception) {
