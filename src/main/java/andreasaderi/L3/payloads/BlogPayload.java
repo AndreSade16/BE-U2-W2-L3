@@ -29,7 +29,7 @@ public class BlogPayload {
     @Positive(message = "Duration must be positive.")
     @NotNull(message = "Duration field must be filled in.")
     private int durationMins;
-    @NotNull(message = "Author id field must be filled in")
-    @NotBlank(message = "Author id can't be empty or blank")
+    //    @NotNull(message = "Author id field must be filled in")
+//    @NotBlank(message = "Author id can't be empty or blank")
     private UUID authorId;
 }

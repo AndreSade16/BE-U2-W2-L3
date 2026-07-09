@@ -21,7 +21,7 @@ public class AuthorPayload {
     @Email
     private String email;
     @NotNull(message = "Date of birth field must be filled.")
-    @Past
+    @Past(message = "Date of birth must be set in the past.")
     private LocalDate dateOfBirth;
 
     public AuthorPayload(String name, String surname, String email, LocalDate dateOfBirth) {

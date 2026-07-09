@@ -1,11 +1,15 @@
 package andreasaderi.L3.controllers;
 
 import andreasaderi.L3.entities.Author;
+import andreasaderi.L3.exceptions.ValidationException;
 import andreasaderi.L3.payloads.AuthorPayload;
 import andreasaderi.L3.payloads.CreateAuthorPayload;
 import andreasaderi.L3.services.AuthorService;
+import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -28,7 +32,11 @@ public class AuthorController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public CreateAuthorPayload createAuthor(@RequestBody AuthorPayload body) {
+    public CreateAuthorPayload createAuthor(@RequestBody @Validated AuthorPayload body, BindingResult validationResult) {
+        if (validationResult.hasErrors()) {
+
+            throw new ValidationException(validationResult.getFieldErrors().stream().map(DefaultMessageSourceResolvable::getDefaultMessage).toList());
+        }
         Author saved = authorService.createAuthor(body);
         return new CreateAuthorPayload(saved.getId());
     }
@@ -39,7 +47,10 @@ public class AuthorController {
     }
 
     @PutMapping("/{id}")
-    public Author findByIdAndUpdate(@PathVariable UUID id, @RequestBody AuthorPayload body) {
+    public Author findByIdAndUpdate(@PathVariable UUID id, @RequestBody @Validated AuthorPayload body, BindingResult validationResult) {
+        if (validationResult.hasErrors()) {
+            throw new ValidationException(validationResult.getFieldErrors().stream().map(DefaultMessageSourceResolvable::getDefaultMessage).toList());
+        }
         return authorService.findByIdAndUpdate(id, body);
     }
 

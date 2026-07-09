@@ -1,11 +1,15 @@
 package andreasaderi.L3.controllers;
 
 import andreasaderi.L3.entities.Blog;
+import andreasaderi.L3.exceptions.ValidationException;
 import andreasaderi.L3.payloads.BlogPayload;
 import andreasaderi.L3.payloads.CreatedBlogPayload;
 import andreasaderi.L3.services.BlogService;
+import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -27,7 +31,10 @@ public class BlogController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public CreatedBlogPayload createBlog(@RequestBody BlogPayload body) {
+    public CreatedBlogPayload createBlog(@RequestBody @Validated BlogPayload body, BindingResult validationResult) {
+        if (validationResult.hasErrors()) {
+            throw new ValidationException(validationResult.getFieldErrors().stream().map(DefaultMessageSourceResolvable::getDefaultMessage).toList());
+        }
         Blog saved = blogService.saveBlog(body);
 
         return new CreatedBlogPayload(saved.getId());
@@ -39,7 +46,10 @@ public class BlogController {
     }
 
     @PutMapping("/{id}")
-    public Blog findByIdAndUpdate(@PathVariable UUID id, @RequestBody BlogPayload body) {
+    public Blog findByIdAndUpdate(@PathVariable UUID id, @RequestBody @Validated BlogPayload body, BindingResult validationResult) {
+        if (validationResult.hasErrors()) {
+            throw new ValidationException(validationResult.getFieldErrors().stream().map(DefaultMessageSourceResolvable::getDefaultMessage).toList());
+        }
         return blogService.findByIdAndUpdate(id, body);
     }
 

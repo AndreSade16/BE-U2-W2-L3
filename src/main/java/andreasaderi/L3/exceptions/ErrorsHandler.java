@@ -2,6 +2,7 @@ package andreasaderi.L3.exceptions;
 
 
 import andreasaderi.L3.payloads.ErrorsPayload;
+import andreasaderi.L3.payloads.ErrorsWithListDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -29,6 +30,12 @@ public class ErrorsHandler {
     public ErrorsPayload handleGenericError(Exception exception) {
         exception.printStackTrace();
         return new ErrorsPayload("Error", LocalDateTime.now());
+    }
+
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorsWithListDTO handleValidationError(ValidationException ex) {
+        return new ErrorsWithListDTO(ex.getMessage(), LocalDateTime.now(), ex.getErrors());
     }
 
 
